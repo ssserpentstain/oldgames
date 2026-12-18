@@ -1,0 +1,170 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ЭЛТ-РУ • По патенту 1948 года</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#393934,#131512 75%);color:#e4ddc9;font:16px Arial,sans-serif;min-height:100svh;display:grid;place-items:center;padding:2vw}main{width:min(1190px,96vw);background:linear-gradient(115deg,#52554e,#363b37 65%,#424540);border:4px solid #222522;border-radius:22px;box-shadow:inset 0 2px 3px #ffffff61,inset 0 -5px 6px #0007,0 12px 0 #161815,0 24px 48px #000b;padding:0 4.4% 1%;position:relative}
+main:after{content:'';position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");opacity:.12;mix-blend-mode:overlay}
+i{position:absolute;width:18px;height:18px;background:linear-gradient(45deg,#65665f,#aaa99c 41%,#232520 44% 54%,#b1b2a4 57%,#64665c);border-radius:100%;box-shadow:0 0 0 2px #252722,1px 2px 3px black;left:1.55%;top:20px}i:nth-child(even){left:auto;right:1.55%;transform:rotate(70deg)}i:nth-child(n+3){top:auto;bottom:20px}
+header,footer,.row,.meter,nav{display:flex;align-items:center;gap:16px}header{height:94px}h1{font:bold italic clamp(26px,3vw,42px) Arial;margin:0;letter-spacing:-.05em;white-space:nowrap}b,button,small,summary{font:bold 14px Arial;letter-spacing:1.4px;text-transform:uppercase;text-shadow:0 1px 1px #0008}header b{border-left:1px solid #aaa8;padding:5px 0 5px 19px}em{flex:1;background:repeating-linear-gradient(90deg,#181b18 0 5px,#707267 6px,transparent 7px 12px);height:31px;margin:0 4%;border-radius:4px}
+button,select{cursor:pointer;color:inherit;background:linear-gradient(#50534e,#363935);border:1px solid #21231f;border-radius:7px;box-shadow:inset 0 1px #fff3,0 3px #1c1e1a,0 4px 5px #0006;padding:11px 14px;display:inline-flex;align-items:center;justify-content:center;gap:9px}button:hover{filter:brightness(1.13)}button:active{transform:translateY(2px);box-shadow:none}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+article{display:grid;grid-template-columns: minmax(0,1fr) 29%;gap:3%}
+figure{margin:0;position:relative;padding:3%;background:linear-gradient(150deg,#282b27,#131613 65%,#373933);border-radius:10% / 12%;box-shadow:0 2px 2px #fff4,0 -2px 4px #121310,inset 0 0 0 5px #292c29,inset 0 0 0 7px #171915,inset 0 0 22px 9px #080907;display:grid}
+.glass{position:relative;overflow:hidden;border-radius:12% / 15%;background:radial-gradient(ellipse,#12472f,#093421 62%,#03150f);box-shadow:0 0 6px 5px #080e09}
+canvas{width:100%;height:100%;position:absolute;inset:0}.glass:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#00140f38 2px 3px),radial-gradient(ellipse at 22% 0%,#cfefce21,transparent 42%);box-shadow:inset 0 0 28px 8px #0009;border-radius:inherit}
+aside{display:flex;flex-direction:column;gap:12px;padding:4px 0}
+.meter{justify-content:space-around;text-align:center;border-bottom:1px solid #191b18;box-shadow:0 1px #ffffff25;padding-bottom:17px}
+output{display:block;background:#191b18;font: bold 29px monospace;letter-spacing:6px;padding:4px 5px 4px 11px;margin-top:8px;box-shadow:inset 0 3px 4px black,0 1px #fff5;border-radius:5px;color:#ffaf69;text-shadow:0 0 9px #ff8e4266}
+.row{flex:1;gap:9%;padding-left:5%;min-height:97px}.dial{width:clamp(74px,7vw,98px);aspect-ratio:1;position:relative;display:grid;place-items:center;background:repeating-conic-gradient(from -136deg,#d9d5bd 0 1.5deg,transparent 2deg 13.5deg);border-radius:50%;touch-action:none;cursor:ns-resize;user-select:none;}
+.knob{width:83%;height:83%;border-radius:50%;background:repeating-conic-gradient(#10110f 0 3deg,#41423e 4deg 6deg);box-shadow:0 3px 6px #000;position:relative}.knob:before,.knob:after{position:absolute;content:'';border-radius:50%;inset:11%;background:radial-gradient(at 38% 30%,#494944,#1b1c19 85%);border:2px solid #151614;box-shadow:0 0 0 1px #62635e}.knob:after{inset:3% 47% 60%;border-radius:1px;border:none;background:#ff9852;box-shadow:none}
+.row strong{display:block;font:24px monospace;margin-top:6px}.row b{font-size:15px}.dial:focus-visible{outline:none;filter:drop-shadow(0 0 4px orange)}
+#fire{background:linear-gradient(#f57948,#ca431e);color:#fff1d2;border:3px solid #291f16;box-shadow:inset 0 2px #ffb782,0 4px #732617,0 6px 6px #0009;font-size:19px;height:61px;letter-spacing:3px}#fire:active{box-shadow:inset 0 2px 4px #0007}kbd{font:12px monospace;border:1px solid;border-radius:3px;padding:3px 6px;letter-spacing:1px}
+footer{min-height:78px;justify-content:space-between}footer button{padding:9px 12px}#mode:before{content:'';width:10px;height:10px;border-radius:50%;background:#aaff9e;box-shadow:0 0 9px #66fc74}#mode.off:before{background:#242521;box-shadow:none}#msg{font:16px monospace;color:#f3e8cd;text-align:center}
+dialog{background:#e5ddc6;color:#24271e;width:min(520px,94%);border:4px solid #30322c;border-radius:12px;padding:26px;line-height:1.5}dialog::backdrop{background:#080b09bc}dialog button{float:right;color:white}dialog b,summary{text-shadow:none}summary{cursor:pointer;padding:14px 0}a{color:#784127}label{display:flex;justify-content:space-between;margin:9px 0}input{accent-color:#ba4822}
+@media(max-width:360px){header svg{display:none}header button{padding:5px!important}.meter div{gap:3px!important}output{padding:3px;letter-spacing:1px}}@media(max-width:850px){body{padding:0;grid-template-columns:100%}main{padding:0 3% 8px;width:100%;border-radius:12px}i,em,header b,kbd{display:none}header{height:65px;gap:6px}header>svg{max-width:8vw}header button{padding:8px;font-size:12px}header h1{margin-right:auto}article{display:block}figure{aspect-ratio:1.25}aside{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;gap:8px}.meter,#fire{grid-column:1/-1}.meter{padding:4px 0 9px}.meter div{display:flex;align-items:center;gap:9px}output{margin:0;font-size:20px}.row{flex-direction:column;text-align:center;padding:0;gap:2px}.row b,.meter b,footer button{font-size:12px;letter-spacing:.6px}.row strong{margin:2px;font-size:19px}.dial{width:min(22vw,88px)}#fire{height:48px}footer{flex-wrap:wrap;gap:6px;padding:8px 0}#msg{order:-1;width:100%;font-size:14px}footer button{padding:8px}}
+header b{font-size:13px;max-width:225px;line-height:1.45} @media(max-width:850px){header{flex-wrap:wrap;height:auto;padding:12px 0;gap:6px}header b{display:block;order:5;width:100%;max-width:none;padding:5px 0 0;border:none;text-align:center;font-size:12px}header button{letter-spacing:.4px}footer{justify-content:space-between}footer button{font-size:11px}}
+</style>
+<main><i></i><i></i><i></i><i></i>
+<header><svg style="width:44px;height:40px;color:#ff9058" viewBox="0 0 44 40"><path stroke-width="3" d="M0 21H10L16 5 24 35 31 13 35 21H44"/></svg><h1>ЭЛТ-РУ</h1><b>По патенту 1948 года</b><em></em><button id="sound" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="waves" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></svg></button><button id="help"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Инструкция</button></header>
+<article><figure><div class="glass"><canvas width="1400" height="1080" aria-label="Экран тира с тремя мишенями"></canvas></div></figure>
+<aside><div class="meter"><div><b>Попадания</b><output id="hits">00</output></div><div><b>Выстрелы</b><output id="shots">00</output></div></div>
+<button id="fire">Выстрел <kbd>Пробел</kbd></button></aside></article>
+<footer><button id="mode" class="off" aria-pressed="false">Включить прицел</button><span id="msg" role="status">Оцените попадание по вспышке</span><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 4V10H10M4 10A8.5 8.5 0 1 1 5 17"/></svg>Заново</button></footer></main>
+<dialog><button id="closeHelp">Закрыть</button><h2>ЭЛТ-РУ</h2>
+<p><b>Реконструкция по патенту</b><br>Выберите самолёт и настройте луч так, чтобы световое пятно расплылось на мишени. Попадание оценивается на глаз. Удерживайте кнопку для повторных выстрелов.</p>
+<p>Крутите ручки колесом мыши или тяните вверх и вниз. На телефоне проведите пальцем по ручке. Касание верхней или нижней половины меняет значение на один шаг.</p>
+<p><b>Угол</b> задаёт наклон при старте (↑ ↓). <b>Размах</b> растягивает дугу по горизонтали (← →). <b>Подрыв</b> задаёт момент взрыва (A и D). Пробел запускает луч, R начинает заново.</p>
+<p><b>Современный режим</b><br>Нажмите «Включить прицел», чтобы увидеть траекторию и точку взрыва. Поразите три самолёта за минимум выстрелов. При переключении режима раунд начинается заново.</p>
+<details open><summary>Настройка трубки</summary><label>Яркость<input id="light" type="range" min="45" max="125" value="100"></label><label>Фокус луча<input id="focusBeam" type="range" min="1" max="5" value="2"></label><label>Размер вспышки<input id="burst" type="range" min="12" max="42" value="26"></label></details>
+<details><summary>Как работал оригинал</summary>
+<p>Томас Голдсмит-младший и Эстл Рэй Манн подали заявку 25 января 1947 года. Патент США № 2 455 992 выдали 14 декабря 1948 года.</p>
+<p>На рисунке 4 точка 75 — позиция стрелка, 76 — накладные мишени, 77 — возможные пути луча. За отведённое время игроку предлагалось провести луч через цель и расфокусировать его в нужном месте. Продолжительность раунда авторы не установили.</p>
+<p>Кнопка 5a запускает развёртку. Генератор на тиратроне создаёт пилообразное напряжение. Регуляторы 15a и 15a′ управляют отклонением луча по двум осям. Неоднородное поле между пластинами искривляет след в параболу.</p>
+<p>Регуляторы 41a и 46a определяют место подрыва. Реле переключает фокусировку, и точка расплывается в большое тусклое пятно. Ручки 53a и 55a задают оба состояния фокуса, 62a меняет яркость.</p>
+<p>ЭЛТ-РУ — условное название этой реконструкции. ЭЛТ означает «электронно-лучевая трубка», РУ — «развлекательное устройство». Оригинал назывался Cathode-Ray Tube Amusement Device. Два регулятора подрыва объединены. Шкалы, цвет, корпус и скорость подобраны для этой версии. Пейзаж, сетка, подсказки, звук и автоматический зачёт добавлены для игры.</p>
+<a href="https://patentimages.storage.googleapis.com/83/75/ec/97d9851b888141/US2455992.pdf" target="_blank" rel="noopener">Чертежи и текст патента (PDF)</a></details></dialog>
+<script>const $=s=>document.querySelector(s),cv=$('canvas'),ctx=cv.getContext('2d'),fire=$('#fire'),msg=$('#msg'),dialog=$('dialog');
+let c=ctx,values=[53,520,57],targets,shot,count,score,manual=true,held=false,sound=true,audio,trail,done;
+function tone(f,end,duration){
+ if(!sound||!window.AudioContext)return;
+ audio??=new AudioContext();audio.resume();
+ const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+ o.connect(g);g.connect(audio.destination);o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,t+duration);g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.start();o.stop(t+duration)
+}
+const knobs=['Угол','Размах','Подрыв'].map((name,i)=>{
+ const el=document.createElement('div');el.className='row';
+ el.innerHTML='<div class="dial" tabindex="0" role="slider" aria-label="'+name+'"><div class="knob"></div></div><div><b>'+name+'</b><strong></strong></div>';
+ fire.before(el);
+ const d=el.firstChild,min=[20,250,10][i],max=[75,750,100][i],step=i===1?5:1;
+ function set(n){
+ values[i]=Math.max(min,Math.min(max,n));
+ let s=values[i]+['°','','%'][i];el.querySelector('strong').textContent=s;
+ for(let [k,v] of Object.entries({min,max,now:values[i],text:s}))d.setAttribute('aria-value'+k,v);
+ d.firstChild.style.transform='rotate('+(-135+270*(values[i]-min)/(max-min))+'deg)'
+ }
+ let start,v,moved;
+ d.onpointerdown=e=>{d.setPointerCapture(e.pointerId);start=e.clientY;v=values[i];moved=false};
+ d.onpointermove=e=>{if(!d.hasPointerCapture(e.pointerId))return;let dy=start-e.clientY;if(Math.abs(dy)>2)moved=true;if(!moved)return;set(v+Math.round(dy/2)*step)};
+ d.onpointerup=e=>{if(!moved)change(e.clientY<d.getBoundingClientRect().top+d.offsetHeight/2?1:-1)};
+ function change(a){set(values[i]+a*step)}
+ d.onwheel=e=>{e.preventDefault();change(-Math.sign(e.deltaY))};
+ return {set,change}
+});
+function counters(){$('#hits').textContent=manual?'—':String(score).padStart(2,'0');$('#shots').textContent=String(count).padStart(2,'0')}
+function reset(){
+ targets=[[215,220],[437,124],[576,268]].map(([x,y])=>({x,y}));count=score=0;done=held=false;shot=trail=null;
+ knobs.forEach((k,i)=>k.set([53,520,57][i]));counters();fire.firstChild.textContent='Выстрел ';
+ msg.textContent=manual?'Оцените попадание по вспышке':'Современный режим · наведите прицел'
+}
+reset();
+function path(t,v){let x=t*v[1];return [88+x,456-x*Math.tan(v[0]*Math.PI/180)+405*t*t]}
+function launch(){
+ if(shot||dialog.open)return;
+ if(done){reset();return}
+ count++;counters();shot={start:performance.now(),v:values.slice(),t:values[2]/100};trail=null;tone(490,96,.46);msg.textContent='Снаряд в полёте'
+}
+function explode(s){
+ let [x,y]=path(s.t,s.v);s.hit=true;trail=s;
+ tone(135,27,.38);
+ if(manual){msg.textContent='Оцените попадание по следу луча';return}
+ let t=targets.find(a=>!a.hit&&Math.hypot((x-a.x)/32,(y-a.y)/20)<=1);
+ if(t){t.hit=true;score++;counters();tone(880,1320,.32);msg.textContent='Попадание! Осталось целей: '+(3-score);
+ if(score===3){done=true;held=false;fire.firstChild.textContent='Ещё раз ';msg.textContent='Все цели поражены! Выстрелов: '+count}}
+ else msg.textContent=x>695?'Промах · левее':y<5?'Промах · ниже':y>535?'Промах · выше':'Промах · измените траекторию'
+}
+function line(points,color,w=1){c.beginPath();for(let [x,y] of points)c.lineTo(x,y);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+function circle(x,y,r,color,fill=false){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=color;c.fill()}else{c.strokeStyle=color;c.stroke()}}
+let seed=47;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+const bg=document.createElement('canvas');bg.width=1400;bg.height=1080;c=bg.getContext('2d');c.scale(2,2);
+for(let x=0;x<=700;x+=35)line([[x,0],[x,540]],'#78ff9930',.8);
+for(let y=25;y<540;y+=35)line([[0,y],[700,y]],'#78ff9930',.8);
+for(let x=0;x<700;x+=7)line([[x,267],[x,273]],'#92ffa755');
+for(let y=4;y<540;y+=7)line([[347,y],[353,y]],'#92ffa755');
+for(let n=0;n<230;n++)circle(rand()*700,rand()*400,rand()*1.25,'#b3ffb177',true);
+function ridge(x,y,X,Y,r,pts){
+ if(X-x<3){pts.push([x,y]);return}
+ let m=(x+X)/2,h=(y+Y)/2+(rand()-.5)*r;ridge(x,y,m,h,r*.58,pts);ridge(m,h,X,Y,r*.58,pts)
+}
+function mountain(p,col,ink){
+ let pts=[];for(let i=1;i<p.length;i++)ridge(...p[i-1],...p[i],34,pts);
+ line(pts,ink,1.3);c.lineTo(710,550);c.lineTo(-10,550);c.fillStyle=col;c.fill();
+ for(let [x,y] of pts){let len=rand()*Math.max(4,445-y)*.65;line([[x,y+1],[x-len*.38,y+len*.6],[x-len*.85,y+len]],ink+'68',.9)}
+}
+mountain([[-5,380],[76,321],[185,398],[277,343],[314,362],[395,309],[467,375],[553,333],[710,383]],'#103e2b','#50ac70');
+mountain([[-5,339],[65,376],[114,359],[222,421],[341,385],[417,401],[493,353],[517,365],[610,314],[710,391]],'#0c3425','#69c683');
+mountain([[-5,420],[91,437],[250,463],[430,434],[526,405],[594,420],[710,375]],'#07281e','#459a62');
+for(let x=0;x<705;x+=3){
+ let y=476+Math.sin(x*.007)*21-60*(x/700)**4,h=(8+rand()*42)*(.45+Math.abs(x-340)/360);
+ for(let j=0;j<h;j+=2){let w=j*rand()*.28;line([[x-w,y-h+j+4],[x,y-h+j],[x+w,y-h+j+4]],'#062016',2)}
+ line([[x,y-h],[x,540]],'#061d16',3.3)
+}
+c=ctx;c.scale(2,2);
+const plane=new Path2D('M-37 1 Q-36 -3 -28 -4 L-19 -5 -12 -9 -5 -9 0 -5 16 -4 25 -15 30 -15 29 -3 36 -1 36 1 26 3 21 3 24 7 19 7 12 4 2 5 -11 17 -18 17 -13 5 -29 4Z');
+function drawPlane(a){
+ c.save();c.translate(a.x,a.y);c.scale(1.13,1.13);c.fillStyle='#a5ffac';c.shadowColor='#65ff81';c.shadowBlur=14;c.fill(plane);c.shadowBlur=0;c.fillStyle='#17442e';c.fillRect(-13,-7,7,3);for(let i=-21;i<12;i+=5)c.fillRect(i,-2,2,2);c.restore()
+}
+function curve(v,t,col,w){let p=[];for(let j=0;j<=90;j++)p.push(path(j*t/90,v));line(p,col,w)}
+function draw(now){
+ c.clearRect(0,0,700,540);
+ if(!manual)c.drawImage(bg,0,0,700,540);
+ targets.filter(a=>!a.hit).forEach(drawPlane);
+ c.save();c.translate(88,456);c.fillStyle='#85ec98';c.fillRect(-24,4,48,5);circle(0,4,12,'#85ec98',true);c.rotate(-values[0]*Math.PI/180);c.fillRect(0,-3,25,6);c.restore();
+ if(!manual&&!shot&&!done){
+ let t=values[2]/100,[x,y]=path(t,values);
+ c.setLineDash([6,6]);curve(values,t,'#c7ff9a',1.8);c.setLineDash([]);
+ let out=x>675||y<26||y>514;
+ x=Math.min(675,x);y=Math.max(26,Math.min(514,y));
+ let col=out?'#ffc376':'#daffb1';
+ circle(x,y,15,col);for(let a of [-1,1]){line([[x+a*7,y],[x+a*23,y]],col,1.7);line([[x,y+a*7],[x,y+a*23]],col,1.7)}
+ if(out){c.fillStyle=col;c.font='bold 17px monospace';c.textAlign='center';c.fillText('ВНЕ ЭКРАНА',350,65)}
+ }
+ c.save();c.shadowBlur=18;c.shadowColor='#63ff78';
+ circle(88,456,4,'#edffd2',true);
+ if(shot){
+ let s=shot,dt=(now-s.start)/1000,phase=dt-s.t*1.35,t=Math.min(s.t,Math.max(0,dt/1.35)),[x,y]=path(t,s.v);
+ curve(s.v,t,'#adff91',+$('#focusBeam').value);circle(x,y,4,'#f3ffe5',true);
+ if(phase>=0){
+ if(!s.hit)explode(s);
+ let r=+$('#burst').value*(1-Math.exp(-phase*24));let g=c.createRadialGradient(x,y,0,x,y,r+.1);g.addColorStop(0,'#e1ffc4');g.addColorStop(.65,'#afffa38f');g.addColorStop(1,'#72ff8200');circle(x,y,r,g,true);
+ if(phase>.62){shot=null;if(held)launch()}
+ }
+ }else if(trail){curve(trail.v,trail.t,'#92ff8955',1.5);circle(...path(trail.t,trail.v),+$('#burst').value,'#a4ff9244',true)}
+ c.restore();requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw);
+fire.onpointerdown=e=>{fire.setPointerCapture(e.pointerId);held=true;launch()};
+fire.onlostpointercapture=()=>held=false;
+fire.onclick=e=>{if(!e.detail)launch()};
+$('#reset').onclick=reset;
+$('#mode').onclick=e=>{manual=!manual;e.currentTarget.classList.toggle('off',manual);e.currentTarget.setAttribute('aria-pressed',String(!manual));e.currentTarget.textContent=manual?'Включить прицел':'Убрать прицел';reset()};
+$('#sound').onclick=e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',sound);$('#waves').setAttribute('d',sound?'M15 8Q19 12 15 16M18 5Q25 12 18 19':'M16 9L22 15M22 9L16 15');tone(350,550,.14)};
+$('#help').onclick=()=>{held=false;dialog.showModal()};
+$('#closeHelp').onclick=()=>dialog.close();
+$('#light').oninput=e=>cv.style.filter='brightness('+e.target.value+'%)';
+window.onblur=()=>held=false;
+window.onkeyup=e=>{if(e.code==='Space')held=false};
+window.onkeydown=e=>{
+ if(dialog.open||e.altKey||e.metaKey||e.ctrlKey)return;
+ const m={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[1,-1],ArrowRight:[1,1],KeyA:[2,-1],KeyD:[2,1]}[e.code];
+ if(m){e.preventDefault();knobs[m[0]].change(m[1])}
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat){held=true;launch()}}
+ if(e.code==='KeyR')reset()
+}
+</script></html>
