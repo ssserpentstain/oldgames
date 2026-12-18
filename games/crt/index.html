@@ -20,47 +20,73 @@ footer{min-height:78px;justify-content:space-between}footer button{padding:9px 1
 dialog{background:#e5ddc6;color:#24271e;width:min(520px,94%);border:4px solid #30322c;border-radius:12px;padding:26px;line-height:1.5}dialog::backdrop{background:#080b09bc}dialog button{float:right;color:white}dialog b,summary{text-shadow:none}summary{cursor:pointer;padding:14px 0}a{color:#784127}label{display:flex;justify-content:space-between;margin:9px 0}input{accent-color:#ba4822}
 @media(max-width:360px){header svg{display:none}header button{padding:5px!important}.meter div{gap:3px!important}output{padding:3px;letter-spacing:1px}}@media(max-width:850px){body{padding:0;grid-template-columns:100%}main{padding:0 3% 8px;width:100%;border-radius:12px}i,em,header b,kbd{display:none}header{height:65px;gap:6px}header>svg{max-width:8vw}header button{padding:8px;font-size:12px}header h1{margin-right:auto}article{display:block}figure{aspect-ratio:1.25}aside{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;gap:8px}.meter,#fire{grid-column:1/-1}.meter{padding:4px 0 9px}.meter div{display:flex;align-items:center;gap:9px}output{margin:0;font-size:20px}.row{flex-direction:column;text-align:center;padding:0;gap:2px}.row b,.meter b,footer button{font-size:12px;letter-spacing:.6px}.row strong{margin:2px;font-size:19px}.dial{width:min(22vw,88px)}#fire{height:48px}footer{flex-wrap:wrap;gap:6px;padding:8px 0}#msg{order:-1;width:100%;font-size:14px}footer button{padding:8px}}
 header b{font-size:13px;max-width:225px;line-height:1.45} @media(max-width:850px){header{flex-wrap:wrap;height:auto;padding:12px 0;gap:6px}header b{display:block;order:5;width:100%;max-width:none;padding:5px 0 0;border:none;text-align:center;font-size:12px}header button{letter-spacing:.4px}footer{justify-content:space-between}footer button{font-size:11px}}
+aside{display:flex;gap:12px;justify-content:center}
+.bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;position:relative;padding-top:8px;border-top:1px solid #ffffff36}
+.bank h3{grid-column:1/-1;text-align:center;margin:0;font: bold 14px Arial;letter-spacing:2px;text-transform:uppercase;color:#ffb27b}
+.bank .row{padding:0;gap:4px;min-height:0;flex-direction:column;text-align:center}
+.bank .dial{width:clamp(62px,5.6vw,78px)}
+.bank b{font-size:13px;letter-spacing:.5px;text-transform:none}
+.bank strong{font:17px monospace;margin:0;color:#ffdfb4}
+#tube{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tube .dial{width:clamp(48px,4.7vw,65px)}
+#tube strong{font-size:15px}
+.meter[hidden]{display:none}
+.meter{padding:0 0 7px}.meter div{display:flex;align-items:center;gap:6px}.meter b{font-size:11px;letter-spacing:0}
+output{font-size:17px;margin:0;padding:4px;letter-spacing:1px}
+#fire{height:51px;letter-spacing:1px}
+@media(min-width:851px) and (max-width:1020px){article{grid-template-columns:1fr 32%}.bank b{font-size:12px}kbd{display:none}header b{width:170px}}
+@media(max-width:850px){aside{display:grid;grid-template-columns:1fr 1fr;gap:8px}#tube{grid-column:1/-1}.bank .dial,#tube .dial{width:min(16vw,65px)}.bank h3{font-size:12px;letter-spacing:1px}.bank b{font-size:12px;letter-spacing:0}.bank{gap:3px}.bank .row{gap:0}#tube .row{flex-direction:row;gap:4px}#tube .dial{width:min(12vw,55px)}}
+@media(max-width:410px){#tube .row{flex-direction:column}.bank b{font-size:11px}}
 </style>
 <main><i></i><i></i><i></i><i></i>
 <header><svg style="width:44px;height:40px;color:#ff9058" viewBox="0 0 44 40"><path stroke-width="3" d="M0 21H10L16 5 24 35 31 13 35 21H44"/></svg><h1>ЭЛТ-РУ</h1><b>По патенту 1948 года</b><em></em><button id="sound" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="waves" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></svg></button><button id="help"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Инструкция</button></header>
 <article><figure><div class="glass"><canvas width="1400" height="1080" aria-label="Экран тира с тремя мишенями"></canvas></div></figure>
-<aside><div class="meter"><div><b>Попадания</b><output id="hits">00</output></div><div><b>Выстрелы</b><output id="shots">00</output></div></div>
+<aside><div class="meter" hidden><div><b>Попадания</b><output id="hits">00</output></div><div><b>Выстрелы</b><output id="shots">00</output></div></div>
+<section class="bank" id="axes"><h3>Отклонение</h3></section>
+<section class="bank" id="relay"><h3>Подрыв</h3></section>
+<section class="bank" id="tube"><h3>Трубка</h3></section>
 <button id="fire">Выстрел <kbd>Пробел</kbd></button></aside></article>
-<footer><button id="mode" class="off" aria-pressed="false">Включить прицел</button><span id="msg" role="status">Оцените попадание по вспышке</span><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 4V10H10M4 10A8.5 8.5 0 1 1 5 17"/></svg>Заново</button></footer></main>
+<footer><button id="mode" class="off" aria-pressed="false">Включить прицел</button><span id="msg" role="status">Совместите вспышку с самолётом</span><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 4V10H10M4 10A8.5 8.5 0 1 1 5 17"/></svg>Заново</button></footer></main>
 <dialog><button id="closeHelp">Закрыть</button><h2>ЭЛТ-РУ</h2>
 <p><b>Реконструкция по патенту</b><br>Выберите самолёт и настройте луч так, чтобы световое пятно расплылось на мишени. Попадание оценивается на глаз. Удерживайте кнопку для повторных выстрелов.</p>
 <p>Крутите ручки колесом мыши или тяните вверх и вниз. На телефоне проведите пальцем по ручке. Касание верхней или нижней половины меняет значение на один шаг.</p>
-<p><b>Угол</b> задаёт наклон при старте (↑ ↓). <b>Размах</b> растягивает дугу по горизонтали (← →). <b>Подрыв</b> задаёт момент взрыва (A и D). Пробел запускает луч, R начинает заново.</p>
+<p><b>Отклонение · 15a и 15a′</b><br>Выше по вертикали — меньше по горизонтали. Обе ручки связаны. Стрелки ↑ и ↓ меняют вертикальное отклонение, ← и → меняют горизонтальное. Добейтесь, чтобы след проходил через самолёт.</p>
+<p><b>Подрыв · 41a и 46a</b><br>«Сигнал» задаёт, какая доля напряжения поступает на лампу. «Порог» определяет, при каком уровне сработает реле. Если вспышка появилась до цели, поднимите порог (D) или уменьшите сигнал (Q). Если после цели или вспышки нет, уменьшите порог (A) или прибавьте сигнал (E). После поворота ручек отклонения проверьте подрыв ещё раз.</p>
+<p><b>Трубка · 53a, 55a и 62a</b><br>«Фокус» делает точку резче, «Размытие» расширяет пятно при подрыве, «Яркость» меняет свечение луча. Самолёты изображают неподвижные накладки на стекле.</p>
+<p>Пробел — выстрел, R — сброс. Шкалы от 0 до 100 условные. Для тонкой настройки выберите ручку клавишей Tab и используйте стрелки.</p>
 <p><b>Современный режим</b><br>Нажмите «Включить прицел», чтобы увидеть траекторию и точку взрыва. Поразите три самолёта за минимум выстрелов. При переключении режима раунд начинается заново.</p>
-<details open><summary>Настройка трубки</summary><label>Яркость<input id="light" type="range" min="45" max="125" value="100"></label><label>Фокус луча<input id="focusBeam" type="range" min="1" max="5" value="2"></label><label>Размер вспышки<input id="burst" type="range" min="12" max="42" value="26"></label></details>
 <details><summary>Как работал оригинал</summary>
 <p>Томас Голдсмит-младший и Эстл Рэй Манн подали заявку 25 января 1947 года. Патент США № 2 455 992 выдали 14 декабря 1948 года.</p>
 <p>На рисунке 4 точка 75 — позиция стрелка, 76 — накладные мишени, 77 — возможные пути луча. За отведённое время игроку предлагалось провести луч через цель и расфокусировать его в нужном месте. Продолжительность раунда авторы не установили.</p>
 <p>Кнопка 5a запускает развёртку. Генератор на тиратроне создаёт пилообразное напряжение. Регуляторы 15a и 15a′ управляют отклонением луча по двум осям. Неоднородное поле между пластинами искривляет след в параболу.</p>
 <p>Регуляторы 41a и 46a определяют место подрыва. Реле переключает фокусировку, и точка расплывается в большое тусклое пятно. Ручки 53a и 55a задают оба состояния фокуса, 62a меняет яркость.</p>
-<p>ЭЛТ-РУ — условное название этой реконструкции. ЭЛТ означает «электронно-лучевая трубка», РУ — «развлекательное устройство». Оригинал назывался Cathode-Ray Tube Amusement Device. Два регулятора подрыва объединены. Шкалы, цвет, корпус и скорость подобраны для этой версии. Пейзаж, сетка, подсказки, звук и автоматический зачёт добавлены для игры.</p>
+<p>ЭЛТ-РУ — условное название этой реконструкции. ЭЛТ означает «электронно-лучевая трубка», РУ — «развлекательное устройство». Оригинал назывался Cathode-Ray Tube Amusement Device. Связь ручек соответствует общему приводу 14 на схеме. Форма траектории и срабатывание реле рассчитаны приближённо. Шкалы, цвет, корпус, расположение целей и скорость выбраны для этой реконструкции. Пейзаж, сетка, подсказки, звук и автоматический зачёт добавлены для игры.</p>
 <a href="https://patentimages.storage.googleapis.com/83/75/ec/97d9851b888141/US2455992.pdf" target="_blank" rel="noopener">Чертежи и текст патента (PDF)</a></details></dialog>
 <script>const $=s=>document.querySelector(s),cv=$('canvas'),ctx=cv.getContext('2d'),fire=$('#fire'),msg=$('#msg'),dialog=$('dialog');
-let c=ctx,values=[53,520,57],targets,shot,count,score,manual=true,held=false,sound=true,audio,trail,done;
+let c=ctx,values=[52,48,74,45,80,54,85],targets,shot,count,score,manual=true,held=false,sound=true,audio,trail,done;
 function tone(f,end,duration){
  if(!sound||!window.AudioContext)return;
  audio??=new AudioContext();audio.resume();
  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
  o.connect(g);g.connect(audio.destination);o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,t+duration);g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.start();o.stop(t+duration)
 }
-const knobs=['Угол','Размах','Подрыв'].map((name,i)=>{
+const defaults=values.slice();
+const knobs=['Вертикаль','Горизонталь','Сигнал','Порог','Фокус','Размытие','Яркость'].map((name,i)=>{
  const el=document.createElement('div');el.className='row';
  el.innerHTML='<div class="dial" tabindex="0" role="slider" aria-label="'+name+'"><div class="knob"></div></div><div><b>'+name+'</b><strong></strong></div>';
- fire.before(el);
- const d=el.firstChild,min=[20,250,10][i],max=[75,750,100][i],step=i===1?5:1;
- function set(n){
+  $(i<2?'#axes':i<4?'#relay':'#tube').append(el);
+ const d=el.firstChild,min=0,max=100,step=1;
+ d.setAttribute('aria-orientation','vertical');
+ function set(n,linked=true){
  values[i]=Math.max(min,Math.min(max,n));
- let s=values[i]+['°','','%'][i];el.querySelector('strong').textContent=s;
+ let s=String(values[i]);el.querySelector('strong').textContent=s;
  for(let [k,v] of Object.entries({min,max,now:values[i],text:s}))d.setAttribute('aria-value'+k,v);
- d.firstChild.style.transform='rotate('+(-135+270*(values[i]-min)/(max-min))+'deg)'
+ d.firstChild.style.transform='rotate('+(-135+270*values[i]/100)+'deg)';
+ if(linked&&i<2)knobs[1-i].set(100-values[i],false);
  }
+ d.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.stopPropagation();e.preventDefault();change(['ArrowUp','ArrowRight'].includes(e.key)?1:-1)}};
  let start,v,moved;
- d.onpointerdown=e=>{d.setPointerCapture(e.pointerId);start=e.clientY;v=values[i];moved=false};
+ d.onpointerdown=e=>{if(e.pointerType==="mouse")d.blur();d.setPointerCapture(e.pointerId);start=e.clientY;v=values[i];moved=false};
  d.onpointermove=e=>{if(!d.hasPointerCapture(e.pointerId))return;let dy=start-e.clientY;if(Math.abs(dy)>2)moved=true;if(!moved)return;set(v+Math.round(dy/2)*step)};
  d.onpointerup=e=>{if(!moved)change(e.clientY<d.getBoundingClientRect().top+d.offsetHeight/2?1:-1)};
  function change(a){set(values[i]+a*step)}
@@ -70,20 +96,33 @@ const knobs=['Угол','Размах','Подрыв'].map((name,i)=>{
 function counters(){$('#hits').textContent=manual?'—':String(score).padStart(2,'0');$('#shots').textContent=String(count).padStart(2,'0')}
 function reset(){
  targets=[[215,220],[437,124],[576,268]].map(([x,y])=>({x,y}));count=score=0;done=held=false;shot=trail=null;
- knobs.forEach((k,i)=>k.set([53,520,57][i]));counters();fire.firstChild.textContent='Выстрел ';
- msg.textContent=manual?'Оцените попадание по вспышке':'Современный режим · наведите прицел'
+ $('.meter').hidden=manual;knobs.forEach((k,i)=>k.set(defaults[i]));counters();fire.firstChild.textContent='Выстрел ';
+ msg.textContent=manual?'Совместите вспышку с самолётом':'Современный режим · наведите прицел'
 }
 reset();
-function path(t,v){let x=t*v[1];return [88+x,456-x*Math.tan(v[0]*Math.PI/180)+405*t*t]}
+// Normalized sweep. The transverse field grows with vertical displacement.
+// Calibration and common-cathode transfer curve are approximations.
+function drives(v){return [.18+.0064*v[0],.18+.0064*v[1]]}
+function path(t,v){
+ const [vertical,horizontal]=drives(v),rise=580*vertical*t;
+ return [88+640*horizontal*t*(1+rise/550),456-rise]
+}
+function sweep(v){
+ const [y,x]=drives(v);
+ const signal=Math.hypot(x,y)*v[2]/100;
+ const threshold=.045+.007*v[3];
+ return {t:signal>=threshold?threshold/signal:1,trips:signal>=threshold}
+}
 function launch(){
  if(shot||dialog.open)return;
  if(done){reset();return}
- count++;counters();shot={start:performance.now(),v:values.slice(),t:values[2]/100};trail=null;tone(490,96,.46);msg.textContent='Снаряд в полёте'
+ count++;counters();shot={start:performance.now(),v:values.slice(),...sweep(values)};trail=null;tone(200,62,.075);msg.textContent='Снаряд в полёте'
 }
 function explode(s){
  let [x,y]=path(s.t,s.v);s.hit=true;trail=s;
- tone(135,27,.38);
- if(manual){msg.textContent='Оцените попадание по следу луча';return}
+ if(!s.trips){msg.textContent='Нет подрыва · уменьшите порог';return}
+ tone(135,27,.11);
+ if(manual){msg.textContent='Сравните пятно с мишенью';return}
  let t=targets.find(a=>!a.hit&&Math.hypot((x-a.x)/32,(y-a.y)/20)<=1);
  if(t){t.hit=true;score++;counters();tone(880,1320,.32);msg.textContent='Попадание! Осталось целей: '+(3-score);
  if(score===3){done=true;held=false;fire.firstChild.textContent='Ещё раз ';msg.textContent='Все цели поражены! Выстрелов: '+count}}
@@ -125,27 +164,48 @@ function draw(now){
  c.clearRect(0,0,700,540);
  if(!manual)c.drawImage(bg,0,0,700,540);
  targets.filter(a=>!a.hit).forEach(drawPlane);
- c.save();c.translate(88,456);c.fillStyle='#85ec98';c.fillRect(-24,4,48,5);circle(0,4,12,'#85ec98',true);c.rotate(-values[0]*Math.PI/180);c.fillRect(0,-3,25,6);c.restore();
+ if(!manual){
+ const [px,py]=path(.001,values);
+ c.save();c.translate(88,456);c.fillStyle='#85ec98';c.fillRect(-24,4,48,5);circle(0,4,12,'#85ec98',true);c.rotate(Math.atan2(py-456,px-88));c.fillRect(0,-3,25,6);c.restore();
+ }
  if(!manual&&!shot&&!done){
- let t=values[2]/100,[x,y]=path(t,values);
+ let {t,trips}=sweep(values),[x,y]=path(t,values);
  c.setLineDash([6,6]);curve(values,t,'#c7ff9a',1.8);c.setLineDash([]);
+ if(trips){
  let out=x>675||y<26||y>514;
  x=Math.min(675,x);y=Math.max(26,Math.min(514,y));
  let col=out?'#ffc376':'#daffb1';
  circle(x,y,15,col);for(let a of [-1,1]){line([[x+a*7,y],[x+a*23,y]],col,1.7);line([[x,y+a*7],[x,y+a*23]],col,1.7)}
  if(out){c.fillStyle=col;c.font='bold 17px monospace';c.textAlign='center';c.fillText('ВНЕ ЭКРАНА',350,65)}
+ }else{c.fillStyle='#ffc376';c.font='bold 17px monospace';c.textAlign='center';c.fillText('НЕТ ПОДРЫВА',350,65)}
  }
  c.save();c.shadowBlur=18;c.shadowColor='#63ff78';
- circle(88,456,4,'#edffd2',true);
+ const focus=1+(100-values[4])*.045;
+ const glow=.15+.0085*values[6];
+ c.globalAlpha=glow;
+ if(!shot)circle(88,456,focus+1,'#edffd2',true);
  if(shot){
- let s=shot,dt=(now-s.start)/1000,phase=dt-s.t*1.35,t=Math.min(s.t,Math.max(0,dt/1.35)),[x,y]=path(t,s.v);
- curve(s.v,t,'#adff91',+$('#focusBeam').value);circle(x,y,4,'#f3ffe5',true);
- if(phase>=0){
+ const s=shot,dt=Math.max(0,(now-s.start)/1000),phase=dt-s.t*1.35,t=Math.min(s.t,dt/1.35),[x,y]=path(t,s.v);
+ c.globalAlpha=glow*.68;
+ curve(s.v,t,'#adff91',focus);
+ c.globalAlpha=glow;
+ if(phase<0)circle(x,y,focus+1,'#f3ffe5',true);
+ else{
  if(!s.hit)explode(s);
- let r=+$('#burst').value*(1-Math.exp(-phase*24));let g=c.createRadialGradient(x,y,0,x,y,r+.1);g.addColorStop(0,'#e1ffc4');g.addColorStop(.65,'#afffa38f');g.addColorStop(1,'#72ff8200');circle(x,y,r,g,true);
- if(phase>.62){shot=null;if(held)launch()}
+ if(s.trips){
+ const r=focus+1+(8+values[5]*.38)*(1-Math.exp(-phase*24));
+ const g=c.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,'#c9ffb4bc');g.addColorStop(.58,'#afffa372');g.addColorStop(1,'#72ff8200');
+ c.globalAlpha=glow*Math.max(0,1-phase*.95);
+ circle(x,y,r,g,true);
  }
- }else if(trail){curve(trail.v,trail.t,'#92ff8955',1.5);circle(...path(trail.t,trail.v),+$('#burst').value,'#a4ff9244',true)}
+ if(phase>.62){s.end=now;shot=null;if(held)launch()}
+ }
+ }else if(trail&&now-trail.end<950){
+ c.globalAlpha=glow*(1-(now-trail.end)/950);
+ curve(trail.v,trail.t,'#92ff8955',1.5);
+ if(trail.trips)circle(...path(trail.t,trail.v),10+values[5]*.38,'#a4ff9244',true)
+ }
  c.restore();requestAnimationFrame(draw)
 }
 requestAnimationFrame(draw);
@@ -157,12 +217,11 @@ $('#mode').onclick=e=>{manual=!manual;e.currentTarget.classList.toggle('off',man
 $('#sound').onclick=e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',sound);$('#waves').setAttribute('d',sound?'M15 8Q19 12 15 16M18 5Q25 12 18 19':'M16 9L22 15M22 9L16 15');tone(350,550,.14)};
 $('#help').onclick=()=>{held=false;dialog.showModal()};
 $('#closeHelp').onclick=()=>dialog.close();
-$('#light').oninput=e=>cv.style.filter='brightness('+e.target.value+'%)';
 window.onblur=()=>held=false;
 window.onkeyup=e=>{if(e.code==='Space')held=false};
 window.onkeydown=e=>{
  if(dialog.open||e.altKey||e.metaKey||e.ctrlKey)return;
- const m={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[1,-1],ArrowRight:[1,1],KeyA:[2,-1],KeyD:[2,1]}[e.code];
+ const m={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[1,-1],ArrowRight:[1,1],KeyQ:[2,-1],KeyE:[2,1],KeyA:[3,-1],KeyD:[3,1]}[e.code];
  if(m){e.preventDefault();knobs[m[0]].change(m[1])}
  if(e.code==='Space'){e.preventDefault();if(!e.repeat){held=true;launch()}}
  if(e.code==='KeyR')reset()
